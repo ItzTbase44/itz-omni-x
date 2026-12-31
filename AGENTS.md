@@ -1,0 +1,3 @@
+# Codex instructions
+
+Implement ROADMAP.md incrementally. Build real features, never mark untested features complete. Enforce tenant isolation, Telegram webhook secret verification, admin permissions, content protection and rate limits. Never commit credentials. Use authorized media only. Add tests for every engine, migration and security boundary. Maintain README, SECURITY, CONTRIBUTING, architecture, changelog, MIT license and CI. Verify deployment with authorized test accounts before claiming success. Preserve existing user data. Document free-tier limits and paid dependencies. Never fabricate adoption or maintainer statistics.
