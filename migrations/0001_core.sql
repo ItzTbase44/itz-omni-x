@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS tenants(id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, stopped INTEGER NOT NULL DEFAULT 0 CHECK(stopped IN (0,1)));
+CREATE TABLE IF NOT EXISTS chats(tenant_id TEXT NOT NULL REFERENCES tenants(id), chat_id TEXT NOT NULL, welcome TEXT, auto_approve INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,chat_id));
+CREATE TABLE IF NOT EXISTS routes(tenant_id TEXT NOT NULL REFERENCES tenants(id), id TEXT NOT NULL, source_chat TEXT NOT NULL, destination_chat TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 0, CHECK(source_chat<>destination_chat), PRIMARY KEY(tenant_id,id));
+CREATE TABLE IF NOT EXISTS deliveries(tenant_id TEXT NOT NULL, route_id TEXT NOT NULL, source_message TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('pending','sent','failed')), PRIMARY KEY(tenant_id,route_id,source_message), FOREIGN KEY(tenant_id,route_id) REFERENCES routes(tenant_id,id));
+CREATE TABLE IF NOT EXISTS audit_log(id INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id), actor_id TEXT NOT NULL, action TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
